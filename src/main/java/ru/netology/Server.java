@@ -87,7 +87,7 @@ public class Server {
 
         String path = uri.getPath(); // 🔥 без query
 
-        // 🔥 парсим query
+        // Парсинг
         Map<String, List<String>> queryParams = new HashMap<>();
         List<NameValuePair> params = URLEncodedUtils.parse(uri, StandardCharsets.UTF_8);
 
@@ -97,7 +97,7 @@ public class Server {
                     .add(param.getValue());
         }
 
-        // headers
+        // Заголовки
         Map<String, String> headers = new HashMap<>();
         String line;
         int contentLength = 0;
@@ -144,13 +144,11 @@ public class Server {
         out.flush();
     }
 
-    // =========================
 
     public interface Handler {
         void handle(Request request, BufferedOutputStream responseStream) throws IOException;
     }
 
-    // =========================
 
     public static class Request {
         private final String method;
@@ -187,7 +185,7 @@ public class Server {
             return body;
         }
 
-        // 🔥 ВОТ ОНО (главное задание)
+        // Обработка
 
         public String getQueryParam(String name) {
             List<String> values = queryParams.get(name);
